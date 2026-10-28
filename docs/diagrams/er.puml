@@ -1,0 +1,25 @@
+@startuml er
+' ЛР2 — логическая модель; ЛР4 — уточнена типами SQLite и ограничениями
+hide circle
+skinparam linetype ortho
+
+entity "plans" as plans {
+  * id : TEXT <<PK>>  -- UUID, постоянный
+  --
+  * name : TEXT  NOT NULL, CHECK(trim(name) <> '')
+  * opening_cash_kop : INTEGER  NOT NULL, CHECK(>= 0)
+}
+
+entity "month_plans" as months {
+  * plan_id : TEXT <<PK, FK>> -> plans.id  ON DELETE CASCADE
+  * month_number : INTEGER <<PK>>  CHECK(IN (1,2,3))
+  --
+  * quantity : INTEGER  CHECK(>= 0)
+  * price_kop : INTEGER  CHECK(>= 0)
+  * unit_cost_kop : INTEGER  CHECK(>= 0)
+  * fixed_costs_kop : INTEGER  CHECK(>= 0)
+  * paid_now_percent : INTEGER  CHECK(BETWEEN 0 AND 100)
+}
+
+plans ||--|{ months : "ровно 3 месяца (П-Б10)\nPK(plan_id, month_number) — уникальность номера"
+@enduml

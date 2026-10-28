@@ -1,0 +1,18 @@
+@startuml components
+skinparam componentStyle rectangle
+
+component "UI\nfindirector.ui\n(web.py, console.py)" as UI
+component "Application\nfindirector.application\n(ForecastService, PlanService,\nPlanRepository — интерфейс)" as APP
+component "Domain\nfindirector.domain\n(MonthPlan, Plan, MonthCalculator,\nMonthReport, PlanTotals)" as DOM
+component "Infrastructure\nfindirector.infrastructure\n(SqlitePlanRepository)" as INF
+database "SQLite\nfindirector.db" as DB
+
+UI --> APP : вызывает операции
+UI --> DOM : строит план / читает отчёт
+APP --> DOM : использует формулы
+INF ..|> APP : реализует PlanRepository
+INF --> DOM : восстанавливает Plan
+INF --> DB
+note bottom of DOM : Domain ни от чего не зависит
+note right of UI : точка сборки (main):\nсоздаёт SqlitePlanRepository\nи передаёт в PlanService
+@enduml
