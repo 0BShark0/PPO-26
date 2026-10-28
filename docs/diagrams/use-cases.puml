@@ -1,0 +1,23 @@
+@startuml use-cases
+left to right direction
+skinparam packageStyle rectangle
+actor "Финансовый директор" as CFO
+
+rectangle "Финдиректор: прибыль и деньги" {
+  usecase "Создать или изменить план\n(название, деньги, 3 месяца)" as UC0
+  usecase "Рассчитать прогноз\n(СЦ1)" as UC1
+  usecase "Сравнить два плана\n(СЦ2)" as UC2
+  usecase "Сохранить план\n(СЦ3)" as UC3
+  usecase "Открыть план из списка\n(СЦ3)" as UC4
+  usecase "Показать ошибку ввода\n(поле и причина)" as UCE
+}
+
+CFO --> UC0
+CFO --> UC1
+CFO --> UC2
+CFO --> UC3
+CFO --> UC4
+UC1 ..> UCE : <<extend>>
+UC3 ..> UCE : <<extend>>
+UC2 ..> UC4 : <<include>>
+@enduml
